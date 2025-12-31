@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Giáng Sinh An Lành</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to bottom, #0b3d2e, #145a32);
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 20vh;
+      font-size: 3em;
+      color: #ffeb3b;
+      text-shadow: 2px 2px 5px #000;
+    }
+
+    p {
+      font-size: 1.4em;
+    }
+
+    .tree {
+      font-size: 5em;
+      margin-top: 20px;
+    }
+
+    .snow {
+      position: fixed;
+      top: -10px;
+      color: white;
+      font-size: 1em;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎄 Giáng Sinh An Lành 🎄</h1>
+  <p>Chúc bạn và gia đình một mùa Noel<br>ấm áp – hạnh phúc – yêu thương ❤️</p>
+  <div class="tree">🎅🎄🎁</div>
+
+  <script>
+    function createSnow() {
+      const snow = document.createElement("div");
+      snow.className = "snow";
+      snow.innerHTML = "❄";
+      snow.style.left = Math.random() * 100 + "vw";
+      snow.style.animationDuration = (2 + Math.random() * 3) + "s";
+      snow.style.fontSize = (10 + Math.random() * 20) + "px";
+      document.body.appendChild(snow);
+
+      setTimeout(() => {
+        snow.remove();
+      }, 5000);
+    }
+
+    setInterval(createSnow, 150);
+  </script>
+
+</body>
+</html>
